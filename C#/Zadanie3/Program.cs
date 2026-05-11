@@ -26,7 +26,7 @@ abstract class ObiektySportowe
         TimeSpan teraz = DateTime.Now.TimeOfDay; // pobiranie aktualnej godziny
         return teraz >= otwarcie && teraz < zamkniecie; // sprawdzanie akutalnej godziny z godzinami otwarcia i zamknięcia
     }
-    public static void WyswietlWszystkie(List<ObiektySportowe> listaObiektow)
+    public static void WyswietlListe(List<ObiektySportowe> listaObiektow)
     {
         foreach (var obiekt in listaObiektow)
         {
@@ -64,7 +64,7 @@ class Silownia : ObiektySportowe
     public void DodajSprzet(List<string> sprzety)
     {
         Sprzet.AddRange(sprzety);
-        // Console.WriteLine($"Dodanie {sprzety.Count} elementów");
+        // Console.WriteLine($"Dodano {sprzety.Count} elementów");
     }
     public override void Info()
     {
@@ -146,6 +146,6 @@ class Program
             List<ObiektySportowe> obiekty = new List<ObiektySportowe> { s1, b1, k1 };
             //np obiekty.Add(s2) gdzie s2 to kolejna silownia którą chcemy wyświetlić
             // wywołanie funkcji statycznej do wyswietlenia wszystkich obiektow, zawartych w liscie
-            ObiektySportowe.WyswietlWszystkie(obiekty);
+            ObiektySportowe.WyswietlListe(obiekty);
     }
 }
